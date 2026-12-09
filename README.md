@@ -14,7 +14,7 @@ An Android remote-control app for IR appliances and Google TV devices. It is bui
 
 | Remote | Controls |
 | --- | --- |
-| LG webOS TV (IR) | Power, input, info, home, settings, Q.Menu, D-pad, back/exit, volume, mute, channel and media controls. |
+| LG webOS TV (Wi-Fi, IR fallback) | Wi-Fi control over the webOS network API: power (Wake-on-LAN on), screen off, volume, mute, input switching, apps, D-pad, home, back, play/pause. Each button uses IR when the TV can't be reached. Settings, Q.Menu, exit and channel buttons are IR only. See [docs/lg-webos.md](docs/lg-webos.md). |
 | Google TV Streamer (Wi-Fi) | Discover on the local network or enter an IP, pair with the PIN on the TV, reconnect automatically using the saved pairing, cancel pairing, manage separate named Streamer profiles, and control with the D-pad or touchpad. Includes back, home, search key, playback and volume controls. The phone does not stream microphone audio. |
 | Panasonic AC (IR) | Power, temperature, mode, fan and swing controls, plus custom buttons. IR sends are one-way; the app cannot confirm the AC received a command. |
 | Cherry lights (IR) | Power, timer, lighting modes and dimming. |

@@ -84,8 +84,9 @@ enum class PanasonicMode(val label: String, val code: Int) {
     AUTO("Auto", 0), DRY("Dry", 2), COOL("Cool", 3), HEAT("Heat", 4), FAN("Fan", 6)
 }
 
+// Upper nibble of byte 13 in the Panasonic frame (standard Panasonic fan-speed values).
 enum class PanasonicFan(val label: String, val code: Int) {
-    AUTO("Auto", 7), LOW("Low", 1), MEDIUM("Med", 2), HIGH("High", 3), MAX("Max", 4)
+    AUTO("Auto", 0xA), LOW("Low", 0x3), MEDIUM("Med", 0x4), HIGH("High", 0x5), MAX("Max", 0x7)
 }
 
 enum class PanasonicSwing(val label: String, val code: Int) {
@@ -100,8 +101,3 @@ data class PanasonicAcState(
     val swing: PanasonicSwing = PanasonicSwing.AUTO
 )
 
-@Immutable
-data class CherryLightsState(
-    val powerOn: Boolean = true,
-    val activeMode: String = "8: Steady"
-)

@@ -1,10 +1,8 @@
 package com.ired.app.ir.protocols
 
-import com.ired.app.ir.NecProtocol
-
 /**
  * Cherry Blossom Fairy Lights (13-Key 8-Mode NEC Remote).
- * Matches exact codes from your physical remote / reference PDF.
+ * Codes come from the physical remote. Send them through NecProtocol.encode32.
  */
 object CherryLightsProtocol {
 
@@ -27,8 +25,4 @@ object CherryLightsProtocol {
     const val CMD_DIM_MINUS = 0x00FF30CFL
     const val CMD_DIM_PLUS_A = 0x00FF7A85L
     const val CMD_DIM_PLUS_B = 0x00FF18E7L
-
-    fun buildPattern(hexCode: Long): IntArray {
-        return NecProtocol.encode32(hexCode)
-    }
 }

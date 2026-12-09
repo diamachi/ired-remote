@@ -47,9 +47,11 @@ import com.ired.app.model.RemoteType
 import com.ired.app.model.UserRemote
 import com.ired.app.ui.theme.AccentBlue
 import com.ired.app.ui.theme.AccentRed
-import com.ired.app.ui.theme.DarkBackground
-import com.ired.app.ui.theme.DarkSurface
-import com.ired.app.ui.theme.DarkSurfaceVariant
+import com.ired.app.ui.theme.AppBackground
+import com.ired.app.ui.theme.AppSurface
+import com.ired.app.ui.theme.DarkPalette
+import com.ired.app.ui.theme.IredTheme
+import com.ired.app.ui.theme.SurfaceVariant
 import com.ired.app.ui.theme.Shape6
 import com.ired.app.ui.theme.ShapeCircle
 import com.ired.app.ui.theme.TextMuted
@@ -86,13 +88,13 @@ fun HomeScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(DarkBackground)
+            .background(AppBackground)
     ) {
         // Minimalist Header
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DarkSurface)
+                .background(AppSurface)
                 .padding(horizontal = 20.dp, vertical = 14.dp)
         ) {
             Row(
@@ -136,7 +138,7 @@ fun HomeScreen(
         // Device Tabs
         ScrollableTabRow(
             selectedTabIndex = selectedIndex,
-            containerColor = DarkSurface,
+            containerColor = AppSurface,
             contentColor = AccentBlue,
             edgePadding = 16.dp,
             indicator = { tabPositions ->
@@ -275,7 +277,11 @@ fun HomeScreen(
                             Box(modifier = Modifier.weight(1f)) {
                                 when (currentRemote.type) {
                                     RemoteType.LG_TV -> LgTvScreen(remote = currentRemote, viewModel = viewModel)
-                                    RemoteType.GOOGLE_TV -> GoogleTvScreen(remote = currentRemote, viewModel = viewModel)
+                                    RemoteType.GOOGLE_TV -> IredTheme(darkTheme = true) {
+                                        Box(modifier = Modifier.fillMaxSize().background(DarkPalette.background)) {
+                                            GoogleTvScreen(remote = currentRemote, viewModel = viewModel)
+                                        }
+                                    }
                                     RemoteType.PANASONIC_AC -> PanasonicAcScreen(remote = currentRemote, viewModel = viewModel)
                                     RemoteType.CHERRY_LIGHTS -> CherryLightsScreen(remote = currentRemote, viewModel = viewModel)
                                     RemoteType.CUSTOM_REMOTE -> CustomRemoteScreen(remote = currentRemote, viewModel = viewModel)
@@ -321,7 +327,7 @@ fun HomeScreen(
                     Text("Cancel", color = TextMuted)
                 }
             },
-            containerColor = DarkSurfaceVariant
+            containerColor = SurfaceVariant
         )
     }
 }

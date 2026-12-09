@@ -1,7 +1,5 @@
 package com.ired.app.ir.protocols
 
-import com.ired.app.ir.NecProtocol
-
 /**
  * LG webOS TV IR Protocol (38kHz NEC, Address 0x20DF).
  * Pure LG webOS television control.
@@ -41,8 +39,4 @@ object LgTvIrProtocol {
     const val CMD_PAUSE = 0x20DF5DA2L
     const val CMD_REWIND = 0x20DFE11EL
     const val CMD_FAST_FWD = 0x20DF619EL
-
-    fun buildPattern(hexCode: Long): IntArray {
-        return NecProtocol.encode32(hexCode)
-    }
 }

@@ -7,8 +7,6 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import com.ired.app.ir.IrEmitterManager
 import com.ired.app.ir.NecProtocol
-import com.ired.app.ir.protocols.CherryLightsProtocol
-import com.ired.app.ir.protocols.LgTvIrProtocol
 import com.ired.app.ir.protocols.PanasonicAcProtocol
 import com.ired.app.model.CustomButton
 import com.ired.app.model.PanasonicAcState
@@ -25,6 +23,10 @@ import kotlinx.coroutines.flow.asStateFlow
 
 data class StatusEvent(val id: Long = System.currentTimeMillis(), val message: String)
 
+/**
+ * Owns remote profiles and IR output. IR methods must run on the single-lane dispatcher
+ * used by MainViewModel so transmissions and AC state changes never interleave.
+ */
 class RemoteRepository(
     private val context: Context,
     val preferences: AppPreferences
@@ -43,11 +45,8 @@ class RemoteRepository(
     private val _remotes = MutableStateFlow<List<UserRemote>>(preferences.loadRemotes())
     val remotes: StateFlow<List<UserRemote>> = _remotes.asStateFlow()
 
-    private val _acState = MutableStateFlow(PanasonicAcState())
+    private val _acState = MutableStateFlow(preferences.loadAcState() ?: PanasonicAcState())
     val acState: StateFlow<PanasonicAcState> = _acState.asStateFlow()
-
-    private val _statusMessage = MutableStateFlow<String?>(null)
-    val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
 
     private val _statusEvents = MutableSharedFlow<StatusEvent>(extraBufferCapacity = 64)
     val statusEvents: SharedFlow<StatusEvent> = _statusEvents.asSharedFlow()
@@ -63,8 +62,7 @@ class RemoteRepository(
         } catch (_: Exception) {}
     }
 
-    private fun postStatus(msg: String) {
-        _statusMessage.value = msg
+    fun postStatus(msg: String) {
         _statusEvents.tryEmit(StatusEvent(message = msg))
     }
 
@@ -121,10 +119,10 @@ class RemoteRepository(
     }
 
     // --- NEC 38kHz Transmitter ---
-    @Synchronized fun sendNec(hexCode: Long, label: String) {
+    fun sendNec(hexCode: Long, label: String) {
         triggerHaptic()
         val pattern = NecProtocol.encode32(hexCode)
-        val result = irManager.transmit(38000, pattern)
+        val result = irManager.transmit(NecProtocol.CARRIER_HZ, pattern)
         result.onSuccess {
             postStatus("Sent: $label (0x${hexCode.toString(16).uppercase()})")
         }.onFailure {
@@ -133,11 +131,12 @@ class RemoteRepository(
     }
 
     // --- Panasonic AC 36.7kHz Transmitter ---
-    @Synchronized fun sendPanasonicAc(state: PanasonicAcState) {
+    private fun sendPanasonicAc(state: PanasonicAcState) {
         triggerHaptic()
         _acState.value = state
+        preferences.saveAcState(state)
         val pattern = PanasonicAcProtocol.encode(state)
-        val result = irManager.transmit(36700, pattern)
+        val result = irManager.transmit(PanasonicAcProtocol.CARRIER_HZ, pattern)
         result.onSuccess {
             postStatus("AC command sent: ${if (state.powerOn) "ON" else "OFF"} | ${state.temperature}°C. Device state is unconfirmed.")
         }.onFailure {
@@ -145,13 +144,9 @@ class RemoteRepository(
         }
     }
 
-    fun setAcTemp(temp: Int) {
-        val clamped = temp.coerceIn(16, 30)
-        sendPanasonicAc(_acState.value.copy(temperature = clamped, powerOn = true))
-    }
-
-    fun toggleAcPower() {
-        sendPanasonicAc(_acState.value.copy(powerOn = !_acState.value.powerOn))
+    fun adjustAcTemp(delta: Int) {
+        val current = _acState.value
+        sendPanasonicAc(current.copy(temperature = (current.temperature + delta).coerceIn(16, 30), powerOn = true))
     }
 
     fun setAcDirect(temp: Int, powerOn: Boolean = true) {

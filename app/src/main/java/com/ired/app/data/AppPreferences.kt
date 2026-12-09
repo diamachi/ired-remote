@@ -2,9 +2,14 @@ package com.ired.app.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.ired.app.model.PanasonicAcState
+import com.ired.app.model.PanasonicFan
+import com.ired.app.model.PanasonicMode
+import com.ired.app.model.PanasonicSwing
 import com.ired.app.model.RemoteType
 import com.ired.app.model.UserRemote
 import org.json.JSONArray
+import org.json.JSONObject
 
 class AppPreferences(context: Context) {
 
@@ -89,6 +94,36 @@ class AppPreferences(context: Context) {
         )
     }
 
+    var isDarkTheme: Boolean
+        get() = prefs.getBoolean(KEY_DARK_THEME, true)
+        set(value) = prefs.edit().putBoolean(KEY_DARK_THEME, value).apply()
+
+    fun loadAcState(): PanasonicAcState? {
+        val raw = prefs.getString(KEY_AC_STATE, null) ?: return null
+        return try {
+            val json = JSONObject(raw)
+            PanasonicAcState(
+                powerOn = json.optBoolean("powerOn", true),
+                temperature = json.optInt("temperature", 24),
+                mode = PanasonicMode.valueOf(json.optString("mode", PanasonicMode.COOL.name)),
+                fan = PanasonicFan.valueOf(json.optString("fan", PanasonicFan.AUTO.name)),
+                swing = PanasonicSwing.valueOf(json.optString("swing", PanasonicSwing.AUTO.name))
+            )
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    fun saveAcState(state: PanasonicAcState) {
+        val json = JSONObject()
+            .put("powerOn", state.powerOn)
+            .put("temperature", state.temperature)
+            .put("mode", state.mode.name)
+            .put("fan", state.fan.name)
+            .put("swing", state.swing.name)
+        prefs.edit().putString(KEY_AC_STATE, json.toString()).apply()
+    }
+
     private fun tvKey(remoteId: String, suffix: String) = "pref_gtv_${remoteId}_$suffix"
 
     fun getGoogleTvHost(remoteId: String): String? = prefs.getString(tvKey(remoteId, "host"), null)
@@ -109,7 +144,30 @@ class AppPreferences(context: Context) {
             .remove(tvKey(remoteId, "lg_ir_volume")).apply()
     }
 
+    private fun webOsKey(remoteId: String, suffix: String) = "pref_webos_${remoteId}_$suffix"
+
+    fun getWebOsHost(remoteId: String): String? = prefs.getString(webOsKey(remoteId, "host"), null)
+    fun setWebOsHost(remoteId: String, host: String?) = prefs.edit().putString(webOsKey(remoteId, "host"), host).apply()
+    fun getWebOsMac(remoteId: String): String? = prefs.getString(webOsKey(remoteId, "mac"), null)
+    fun setWebOsMac(remoteId: String, mac: String?) = prefs.edit().putString(webOsKey(remoteId, "mac"), mac).apply()
+    fun getWebOsFingerprint(remoteId: String): String? = prefs.getString(webOsKey(remoteId, "fingerprint"), null)
+    fun setWebOsFingerprint(remoteId: String, value: String?) = prefs.edit().putString(webOsKey(remoteId, "fingerprint"), value).apply()
+
+    fun getWebOsClientKey(remoteId: String): String? =
+        prefs.getString(webOsKey(remoteId, "client_key"), null)?.let { SecretBox.decrypt(it) }
+
+    fun setWebOsClientKey(remoteId: String, key: String?) {
+        val stored = key?.let { SecretBox.encrypt(it) }
+        prefs.edit().putString(webOsKey(remoteId, "client_key"), stored).apply()
+    }
+
+    fun clearWebOsPairing(remoteId: String) {
+        prefs.edit().remove(webOsKey(remoteId, "client_key")).remove(webOsKey(remoteId, "fingerprint")).apply()
+    }
+
     companion object {
         private const val KEY_REMOTES_LIST = "pref_remotes_list_v5"
+        private const val KEY_DARK_THEME = "pref_dark_theme"
+        private const val KEY_AC_STATE = "pref_ac_state_v1"
     }
 }

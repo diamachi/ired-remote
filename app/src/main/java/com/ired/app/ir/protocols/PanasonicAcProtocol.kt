@@ -1,12 +1,12 @@
 package com.ired.app.ir.protocols
 
 import com.ired.app.model.PanasonicAcState
+import com.ired.app.model.PanasonicMode
 
 /**
  * 36.7kHz Panasonic AC 27-Byte Kaseikyo Protocol Transmitter.
- * Matches exact byte structure, timings (3456/1728 header, 432/1296 data),
- * and checksum calculation from the reference implementation.
- * Zero-allocation: uses a pre-sized IntArray(440) directly without boxing.
+ * Byte layout, timings (3456/1728 header, 432/1296 data) and checksum follow the
+ * reference implementation. The pulse buffer size is fixed, so each frame needs one allocation.
  */
 object PanasonicAcProtocol {
 
@@ -23,9 +23,9 @@ object PanasonicAcProtocol {
             // Section 2 (19 bytes)
             0x02, 0x20, 0xE0, 0x04, 0x00,
             (0x08 or (state.mode.code shl 4) or if (acPowerOn) 0x01 else 0x00), // Model flags, mode, power
-            (if (state.mode.name == "FAN") 27 else acTemp) shl 1,
+            (if (state.mode == PanasonicMode.FAN) 27 else acTemp) shl 1,
             0x80,
-            (((state.fan.code + 3) shl 4) or state.swing.code), // Fan and vertical vane
+            ((state.fan.code shl 4) or state.swing.code), // Fan speed and vertical vane
             0x00, 0x00, 0x0E, 0xE0, 0x00, 0x00, 0x81, 0x00, 0x00,
             0x00                           // Byte 26: Checksum placeholder
         )

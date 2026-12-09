@@ -21,8 +21,11 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,6 +50,7 @@ fun SettingsScreen(
     val scrollState = rememberScrollState()
     val hasIrHardware = viewModel.isIrHardwareAvailable
     val irRanges = viewModel.irCarrierRanges
+    val darkTheme by viewModel.darkTheme.collectAsState()
 
     Column(
         modifier = modifier
@@ -55,8 +59,40 @@ fun SettingsScreen(
             .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
         Text(
+            text = "APPEARANCE",
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            color = TextMuted
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(Shape16)
+                .background(CardBackground)
+                .border(1.dp, BorderColor, Shape16)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Text(text = "Dark theme", fontWeight = FontWeight.Bold, color = TextPrimary)
+                Text(
+                    text = if (darkTheme) "Dark" else "Light",
+                    fontSize = 12.sp,
+                    color = TextMuted
+                )
+            }
+            Switch(checked = darkTheme, onCheckedChange = { viewModel.setDarkTheme(it) })
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
             text = "HARDWARE IR BLASTER",
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             color = TextMuted
         )

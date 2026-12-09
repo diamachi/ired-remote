@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ired.app.ui.theme.AccentRed
 import com.ired.app.ui.theme.BorderColor
-import com.ired.app.ui.theme.DarkSurfaceVariant
+import com.ired.app.ui.theme.SurfaceVariant
 import com.ired.app.ui.theme.Shape28
 import com.ired.app.ui.theme.ShapeCircle
 import com.ired.app.ui.theme.TextMuted
@@ -49,7 +49,7 @@ fun RoundIconButton(
     modifier: Modifier = Modifier,
     size: Dp = 54.dp,
     tint: Color = TextPrimary,
-    backgroundColor: Color = DarkSurfaceVariant
+    backgroundColor: Color = SurfaceVariant
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -96,7 +96,7 @@ fun PowerButton(
         modifier = modifier,
         size = size,
         tint = if (isOn) Color.White else AccentRed,
-        backgroundColor = if (isOn) AccentRed else DarkSurfaceVariant
+        backgroundColor = if (isOn) AccentRed else SurfaceVariant
     )
 }
 
@@ -128,7 +128,7 @@ fun RockerSwitch(
     Column(
         modifier = modifier
             .clip(Shape28)
-            .background(DarkSurfaceVariant)
+            .background(SurfaceVariant)
             .border(1.dp, BorderColor, Shape28)
             .padding(vertical = 6.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

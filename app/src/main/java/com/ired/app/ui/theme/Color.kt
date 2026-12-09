@@ -1,16 +1,72 @@
 package com.ired.app.ui.theme
 
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-// Base Dark Palette
-val DarkBackground = Color(0xFF0D0F12)
-val DarkSurface = Color(0xFF16191E)
-val DarkSurfaceVariant = Color(0xFF222630)
-val CardBackground = Color(0xFF1B1E26)
-val BorderColor = Color(0xFF2B313E)
-val BorderSubtle = Color(0xFF1F242F)
+@Immutable
+data class IredPalette(
+    val background: Color,
+    val surface: Color,
+    val surfaceVariant: Color,
+    val card: Color,
+    val border: Color,
+    val borderSubtle: Color,
+    val textPrimary: Color,
+    val textSecondary: Color,
+    val textMuted: Color,
+    val dpadCenter: Color,
+    val dpadRing: Color,
+    val isDark: Boolean
+)
+
+val DarkPalette = IredPalette(
+    background = Color(0xFF0D0F12),
+    surface = Color(0xFF16191E),
+    surfaceVariant = Color(0xFF222630),
+    card = Color(0xFF1B1E26),
+    border = Color(0xFF2B313E),
+    borderSubtle = Color(0xFF1F242F),
+    textPrimary = Color(0xFFF5F7FA),
+    textSecondary = Color(0xFF9CA3AF),
+    textMuted = Color(0xFF8B93A1),
+    dpadCenter = Color(0xFF262C38),
+    dpadRing = Color(0xFF181C24),
+    isDark = true
+)
+
+val LightPalette = IredPalette(
+    background = Color(0xFFF3F5F9),
+    surface = Color(0xFFFFFFFF),
+    surfaceVariant = Color(0xFFE8ECF2),
+    card = Color(0xFFFFFFFF),
+    border = Color(0xFFD3DAE4),
+    borderSubtle = Color(0xFFE3E8EF),
+    textPrimary = Color(0xFF111827),
+    textSecondary = Color(0xFF4B5563),
+    textMuted = Color(0xFF5B6472),
+    dpadCenter = Color(0xFFE2E8F0),
+    dpadRing = Color(0xFFEDF1F6),
+    isDark = false
+)
+
+val LocalIredPalette = staticCompositionLocalOf { DarkPalette }
+
+val AppBackground: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.background
+val AppSurface: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.surface
+val SurfaceVariant: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.surfaceVariant
+val CardBackground: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.card
+val BorderColor: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.border
+val BorderSubtle: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.borderSubtle
+val TextPrimary: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.textPrimary
+val TextSecondary: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.textSecondary
+val TextMuted: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.textMuted
+val DpadCenter: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.dpadCenter
+val DpadRing: Color @Composable @ReadOnlyComposable get() = LocalIredPalette.current.dpadRing
 
 // Accents
 val AccentRed = Color(0xFFFF453A)
@@ -21,14 +77,6 @@ val AccentYellow = Color(0xFFFFD60A)
 val AccentPurple = Color(0xFFBF5AF2)
 val AccentCyan = Color(0xFF64D2FF)
 
-// Text
-val TextPrimary = Color(0xFFF5F7FA)
-val TextSecondary = Color(0xFF9CA3AF)
-val TextMuted = Color(0xFF6B7280)
-
-// D-Pad
-val DpadCenter = Color(0xFF262C38)
-val DpadRing = Color(0xFF181C24)
 val GlowBlue = Color(0x330A84FF)
 
 // Panasonic AC Dedicated Palette

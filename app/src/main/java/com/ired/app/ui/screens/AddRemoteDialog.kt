@@ -42,7 +42,7 @@ import com.ired.app.model.UserRemote
 import com.ired.app.ui.theme.AccentBlue
 import com.ired.app.ui.theme.BorderColor
 import com.ired.app.ui.theme.CardBackground
-import com.ired.app.ui.theme.DarkSurfaceVariant
+import com.ired.app.ui.theme.SurfaceVariant
 import com.ired.app.ui.theme.TextMuted
 import com.ired.app.ui.theme.TextPrimary
 import java.util.UUID
@@ -87,7 +87,7 @@ fun AddRemoteDialog(
                             .fillMaxWidth()
                             .padding(vertical = 4.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (isSelected) AccentBlue.copy(alpha = 0.2f) else DarkSurfaceVariant)
+                            .background(if (isSelected) AccentBlue.copy(alpha = 0.2f) else SurfaceVariant)
                             .border(
                                 width = 1.dp,
                                 color = if (isSelected) AccentBlue else BorderColor,

@@ -88,7 +88,7 @@ import com.ired.app.gtv.GtvDiscoveredDevice
 import com.ired.app.gtv.GtvState
 import com.ired.app.gtv.GtvWire
 import com.ired.app.model.UserRemote
-import com.ired.app.ui.theme.DarkSurfaceVariant
+import com.ired.app.ui.theme.SurfaceVariant
 import com.ired.app.ui.theme.Shape10
 import com.ired.app.ui.theme.Shape12
 import com.ired.app.ui.theme.Shape16
@@ -270,7 +270,7 @@ fun GoogleTvScreen(
                                     .fillMaxWidth()
                                     .padding(vertical = 4.dp)
                                     .clip(Shape10)
-                                    .background(DarkSurfaceVariant)
+                                    .background(SurfaceVariant)
                                     .border(1.dp, GtvCardBorder, Shape10)
                                     .clickable {
                                         showDiscoveryDialog = false
@@ -856,7 +856,7 @@ private fun GtvWifiConnectionCard(
                                 .weight(1f)
                                 .height(48.dp)
                                 .clip(Shape10)
-                                .background(DarkSurfaceVariant)
+                                .background(SurfaceVariant)
                                 .border(1.dp, GtvCardBorder, Shape10)
                                 .clickable(onClick = onDisconnectClick),
                             contentAlignment = Alignment.Center
@@ -869,7 +869,7 @@ private fun GtvWifiConnectionCard(
                                 .weight(1f)
                                 .height(48.dp)
                                 .clip(Shape10)
-                                .background(DarkSurfaceVariant)
+                                .background(SurfaceVariant)
                                 .border(1.dp, GtvCardBorder, Shape10)
                                 .clickable(onClick = onUnpairClick),
                             contentAlignment = Alignment.Center
@@ -938,7 +938,7 @@ private fun GtvWifiConnectionCard(
                                     .weight(1f)
                                     .height(48.dp)
                                     .clip(Shape10)
-                                    .background(DarkSurfaceVariant)
+                                    .background(SurfaceVariant)
                                     .border(1.dp, GtvCardBorder, Shape10)
                                     .clickable { onDirectConnectClick(errorHost) },
                                 contentAlignment = Alignment.Center
@@ -958,7 +958,7 @@ private fun GtvWifiConnectionCard(
                                 .weight(1f)
                                 .height(48.dp)
                                 .clip(Shape10)
-                                .background(DarkSurfaceVariant)
+                                .background(SurfaceVariant)
                                 .border(1.dp, GtvCardBorder, Shape10)
                                 .clickable(onClick = onScanClick),
                             contentAlignment = Alignment.Center
@@ -974,7 +974,7 @@ private fun GtvWifiConnectionCard(
                                 .weight(1f)
                                 .height(48.dp)
                                 .clip(Shape10)
-                                .background(DarkSurfaceVariant)
+                                .background(SurfaceVariant)
                                 .border(1.dp, GtvCardBorder, Shape10)
                                 .clickable(onClick = onManualIpClick),
                             contentAlignment = Alignment.Center
@@ -1045,7 +1045,7 @@ private fun GtvWifiConnectionCard(
                                 .weight(1f)
                                 .height(42.dp)
                                 .clip(Shape10)
-                                .background(DarkSurfaceVariant)
+                                .background(SurfaceVariant)
                                 .border(1.dp, GtvCardBorder, Shape10)
                                 .clickable(onClick = onManualIpClick),
                             contentAlignment = Alignment.Center
@@ -1515,7 +1515,7 @@ private fun GtvVolumePill(
             .scale(scale)
             .height(48.dp)
             .clip(Shape12)
-            .background(DarkSurfaceVariant)
+            .background(SurfaceVariant)
             .border(1.dp, GtvCardBorder, Shape12)
             .clickable(
                 interactionSource = interactionSource,
