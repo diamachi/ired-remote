@@ -4,15 +4,42 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Power symbol: ring with a gap at the top and a line through it -->
+    <!-- Signal waves above the remote -->
     <path
-        android:pathData="M64.93,43.98 A17,17 0 1 1 43.07,43.98"
-        android:strokeColor="#FF453A"
-        android:strokeWidth="7"
-        android:strokeLineCap="round" />
+        android:pathData="M48.46,30.91 A9,9 0 0 1 59.54,30.91"
+        android:strokeColor="#F5F7FA"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
     <path
-        android:pathData="M54,33 L54,57"
-        android:strokeColor="#FF453A"
-        android:strokeWidth="7"
-        android:strokeLineCap="round" />
+        android:pathData="M44.15,25.39 A16,16 0 0 1 63.85,25.39"
+        android:strokeColor="#F5F7FA"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- Remote body -->
+    <path
+        android:fillColor="#FF453A"
+        android:pathData="M46,36 H62 A8,8 0 0 1 70,44 V80 A8,8 0 0 1 62,88 H46 A8,8 0 0 1 38,80 V44 A8,8 0 0 1 46,36 Z" />
+
+    <!-- IR emitter / power dot -->
+    <path
+        android:fillColor="#121316"
+        android:pathData="M50.5,45 A3.5,3.5 0 1 1 57.5,45 A3.5,3.5 0 1 1 50.5,45 Z" />
+
+    <!-- D-pad ring and centre -->
+    <path
+        android:pathData="M46,63 A8,8 0 1 1 62,63 A8,8 0 1 1 46,63"
+        android:strokeColor="#121316"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000" />
+    <path
+        android:fillColor="#121316"
+        android:pathData="M51.7,63 A2.3,2.3 0 1 1 56.3,63 A2.3,2.3 0 1 1 51.7,63 Z" />
+
+    <!-- Volume rocker -->
+    <path
+        android:fillColor="#121316"
+        android:pathData="M48.5,77 H59.5 A2.5,2.5 0 0 1 62,79.5 A2.5,2.5 0 0 1 59.5,82 H48.5 A2.5,2.5 0 0 1 46,79.5 A2.5,2.5 0 0 1 48.5,77 Z" />
 </vector>
